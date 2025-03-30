@@ -31,14 +31,39 @@ int main() {
 			
 			do{
 				printf("\n");
-				printf("Chosen X Position: ");
-				scanf("%d", &pos[0]);
-				printf("Chosen Y Position: ");
-				scanf("%d", &pos[1]);
+				if (turn && !go) {
+					printf("Tres's turn - add position (x y): ");
+				} else if (turn && go) {
+					printf("Uno's turn - add position (x y): ");
+				} else {
+					printf("\nDos's turn - remove position (x y)\n");
+					printf("Occupied positions:\n");
+					printf("Uno: ");
+					for(int i = 0; i < calculate_size(Uno); i++) {
+						printf("(%d,%d) ", Uno[i][0], Uno[i][1]);
+					}
+					printf("\nTres: ");
+					for(int i = 0; i < calculate_size(Tres); i++) {
+						printf("(%d,%d) ", Tres[i][0], Tres[i][1]);
+					}
+					printf("\nEnter coordinates to remove: ");
+				}
+				//userinput
+    			scanf("%d %d", &pos[0], &pos[1]);
 				
 				if(pos[0]>4||pos[0]<1||pos[1]>4||pos[1]<1){
-					printf("\nINVALID INPUT!!!\n");
+					printf("coordinates should be between 1 & 4\n");
+					continue;  //skip invalid input immediately
 				}
+
+				if(!turn && !element_of_uno_union_tres(Uno, Tres, pos)) {
+					printf("Error: Position (%d,%d) is not occupied!\n", pos[0], pos[1]);
+					printf("Press Enter to try again...");
+					while(getchar() != '\n'); //Clear inputs
+					getchar(); //Wait Enter key
+					continue;
+				}
+
 			}while(pos[0]>4||pos[0]<1||pos[1]>4||pos[1]<1);
 		
 			if(turn&&go&&element_of_F(pos, F)==1){
@@ -58,7 +83,17 @@ int main() {
 			
 			board(Uno, Tres);
 			check_if_over(&over, Uno, Tres, W, F_size);
-			
+			if (over) {
+				if (is_in_W(Uno, W)) {
+					printf("\nGAME OVER - Uno wins!\n");
+				} 
+				else if (is_in_W(Tres, W)) {
+					printf("\nGAME OVER - Tres wins!\n");
+				}
+				else if (F_size == 0) {
+					printf("\nGAME OVER - Dos wins!\n");
+				}
+			}
 		}while(!over);
 			
     return 0;
