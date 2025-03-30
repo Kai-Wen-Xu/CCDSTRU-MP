@@ -245,12 +245,20 @@ subtract_from_set(int Set[][2], int pos[]){
 //check if over
 void
 check_if_over(bool* over, int Uno[][2], int Tres[][2], int W[][4][2], int F_size){
-	if(F_size==0)
-		*over=true;
-	else if(calculate_size(Uno)==4&&is_in_W(Uno, W)==1)
-		*over=true;
-	else if(calculate_size(Tres)==4&&is_in_W(Tres, W)==1)
-		*over=true;
+	// Check if Uno won
+    if (calculate_size(Uno)==4&&is_in_W(Uno, W)) {
+        *over = true;
+        return;
+    }
+    // Check if Tres won
+    if (calculate_size(Tres)==4&&is_in_W(Tres, W)) {
+        *over = true;
+        return;
+    }
+    // Check if Dos won (no moves left n no one else won)
+    if (F_size == 0) {
+        *over = true;
+    }
 }
 
 //visualize board
