@@ -77,7 +77,6 @@ int main() {
 					getchar(); //Wait Enter key
 					continue;
 				}
-
 			}while(pos[0]>4||pos[0]<1||pos[1]>4||pos[1]<1);
 		
 			if(turn&&go&&element_of_F(pos, F)){
