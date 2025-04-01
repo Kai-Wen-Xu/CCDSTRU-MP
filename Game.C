@@ -95,6 +95,8 @@ int main() {
 			}
 			
 			board(Uno, Tres);
+			F_size=UpdateF(P, Uno, Tres, F); 
+
 			check_if_over(&over, Uno, Tres, W, F_size);
 			if (over) {
 				if (calculate_size(Uno)==4&&is_in_W(Uno, W)) {
@@ -103,7 +105,7 @@ int main() {
 				else if (calculate_size(Tres)==4&&is_in_W(Tres, W)) {
 					printf("\nGAME OVER - Tres wins!\n");
 				}
-				else if (F_size == 0) {
+				else if (F_size==0) {
 					printf("\nGAME OVER - Dos wins!\n");
 				}
 			}
